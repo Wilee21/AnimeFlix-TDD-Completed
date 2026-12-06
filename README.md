@@ -1,142 +1,22 @@
-# AnimeFlix TDD 
+# AnimeFlix: user registration with TDD
 
-##  Descripción del proyecto
+Registration rules for a made-up anime streaming service, written test first. It was the TDD exercise of the Software Testing and Validation course (May 2026).
 
-AnimeFlix es una aplicación desarrollada como ejercicio de **Desarrollo Guiado por Pruebas (TDD - Test Driven Development)**. El proyecto implementa un sistema de registro de usuarios para una plataforma de streaming de anime, aplicando principios de calidad de software, pruebas unitarias y medición de cobertura de código.
+Each rule started as a failing JUnit test, then got the least code that made it pass, then a cleanup. The service accepts a valid user and rejects:
 
-El objetivo principal es demostrar la correcta implementación de reglas de negocio mediante pruebas automatizadas utilizando JUnit y JaCoCo.
+- a null user
+- anyone under 18
+- ages over 120
+- users on the blocked list
+- an email that is already registered
 
----
+`AnimeFlixRegistry` holds the rules and returns a `RegistrationResult`; `AnimeFlixRegistryTest` has one test per rule, each written as arrange, act, assert. Defects found during the exercise are logged in [`defectos.md`](defectos.md), and [`wiki/Home.md`](wiki/Home.md) has the short notes I kept on the domain and the BDD scenarios (both in Spanish).
 
-##  Funcionalidades implementadas
-
-El sistema permite registrar usuarios validando las siguientes reglas:
-
-* ✅ Registro exitoso de usuarios válidos.
-* ❌ Rechazo de usuarios nulos.
-* ❌ Restricción para menores de edad.
-* ❌ Validación de edades inválidas (>120 años).
-* ❌ Bloqueo de usuarios marcados como restringidos.
-* ❌ Prevención de correos electrónicos duplicados.
-
----
-
-##  Arquitectura del proyecto
-
-El proyecto sigue una arquitectura simple basada en capas:
-
-```text
-src
-├── main
-│   └── java
-│       └── edu.unisabana.tyvs
-│           ├── domain.model
-│           │   ├── User.java
-│           │   └── RegistrationResult.java
-│           └── domain.service
-│               └── AnimeFlixRegistry.java
-│
-└── test
-    └── java
-        └── edu.unisabana.tyvs
-            └── domain.service
-                └── AnimeFlixRegistryTest.java
-```
-
----
-
-##  Pruebas unitarias
-
-Las pruebas fueron desarrolladas siguiendo la metodología **TDD (Red → Green → Refactor)**.
-
-### Casos de prueba implementados
-
-| Prueba                      | Descripción                  |
-| --------------------------- | ---------------------------- |
-| shouldRegisterValidUser     | Verifica el registro exitoso |
-| shouldRejectNullUser        | Rechaza usuarios nulos       |
-| shouldRejectUnderageUser    | Rechaza menores de edad      |
-| shouldRejectAgeOver120      | Rechaza edades inválidas     |
-| shouldRejectBlockedUser     | Rechaza usuarios bloqueados  |
-| shouldRejectDuplicatedEmail | Evita correos duplicados     |
-
----
-
-##  Tecnologías utilizadas
-
-* Java 8+
-* Maven
-* JUnit 4
-* JaCoCo
-* IntelliJ IDEA
-
----
-
-##  Instalación y ejecución
-
-Se recomienda abrir el proyecto utilizando **IntelliJ IDEA**.
-
-### 1. Clonar el repositorio
-
-```bash
-git clone https://github.com/Wilee21/AnimeFlix-TDD-Completed.git
-cd AnimeFlix-TDD-Completed
-```
-
-### 2. Ejecutar las pruebas unitarias
+## Running it
 
 ```bash
 mvn clean test
+mvn jacoco:report    # coverage report in target/site/jacoco/index.html
 ```
 
-Este comando compila el proyecto y ejecuta todas las pruebas automatizadas.
-
-### 3. Generar reporte de cobertura
-
-```bash
-mvn jacoco:report
-```
-
-El reporte HTML se genera en:
-
-```text
-target/site/jacoco/index.html
-```
-
-Abra este archivo en el navegador para visualizar el porcentaje de cobertura del proyecto.
-
----
-
-##  Cobertura de código
-
-El proyecto utiliza **JaCoCo** para medir la cobertura de pruebas unitarias y verificar que las reglas de negocio estén completamente validadas.
-
-Métricas evaluadas:
-
-* Cobertura de líneas.
-* Cobertura de métodos.
-* Cobertura de ramas.
-* Cobertura de clases.
-
----
-
-##  Metodología TDD aplicada
-
-El desarrollo siguió el ciclo:
-
-1. **Red:** escribir una prueba que falle.
-2. **Green:** implementar el código mínimo para pasar la prueba.
-3. **Refactor:** mejorar el código manteniendo las pruebas exitosas.
-
----
-
-##  Autor
-
-**Juan Sebastián Cuervo**
-Universidad de La Sabana
-
----
-
-## 📄 Licencia
-
-Este proyecto fue desarrollado con fines académicos y educativos.
+Requires Java 8 or later and Maven.
